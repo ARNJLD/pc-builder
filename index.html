@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Builder - Собери свой ПК</title>
+    <!--Normalize.css выравнивает стили во всех браузерах-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <!--Google Fonts style inter-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!--Font awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!--Font AWESOME-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!--css file-->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!--шапка сайта-->
+    <header class="header">
+        <div class="conteiner">
+            <div class="header_inner">
+                            <div class="logo">
+                                🖥️ PCBuilder
+                            </div>
+                <!--навигационное меню-->
+                <nav class="menu">
+                    <ul class="menu_list">
+                        <li class="menu_items">
+                            <a href="#calculator" class="menu_link">Калькулятор
+                                <i class="fa-solid fa-calculator"></i>
+                            </a>
+                        </li>
+                        <li class="menu_list">
+                            <a href="#builds" class="menu_link">Сборки
+                                <i class="fa-solid fa-layer-group"></i>
+                            </a>
+                        </li>
+                        <li class="menu_items">
+                            <a href="#about" class="menu_link">О проекте
+                                <i class="fa-solid fa-circle-info"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                <!--Кнопка темы(темная\светлая)-->
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fa-solid fa-moon"></i>
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+            <div>
+        </div>
+    </header>
+    <!--Главный экран Hero-->
+    <selection class="hero">
+        <div class="container">
+            <h1 class="hero-title">Собери свой идеальный ПК</h1>
+            <p class="hero-sub-title">Простой иснтрумент для начинающих и опытных</p>
+        </div>
+    </selection>
+    <!--Калькулятор-->
+    <selection class="calculator" id="calculator">
+        <div class="container">
+            <h2 class="section-title">Калькулятор мощности БП</h2>
+            <div class="calculator-card">
+                <!--процессоры-->
+                <div class="calc-row">
+                    <label for="cpu-select" class="calc-label">
+                        <i class="fa-solid fa-microchip"></i>Процессор:
+                    </label>
+                    <select id="cpu-select" class="calc-select">
+                        <option value="65">Intel Core i5-13400F (65W)</option>
+                        <option value="125">Intel Core i7-13700K (125W)</option>
+                        <option value="105">AMD Ryzen 7 7700X (105W)</option>
+                        <option value="170">AMD Ryzen 9 7950X (170W)</option>
+                    </select>
+                </div>
+                <!--видюха-->
+                <div class="calc-row">
+                    <label for="gpu-select" class="calc-label">
+                        <i class="fa-solid fa-dice-d6"></i>Видеокарта:
+                    </label>
+                    <select id="gpu-select" class="calc-select">
+                        <option value="115">NVIDIA RTX 3060 (115W)</option>
+                        <option value="160">NVIDIA RTX 4060 (160W)</option>
+                        <option value="220">NVIDIA RTX 4070 (220W)</option>
+                        <option value="320">NVIDIA RTX 4080 (320W)</option>
+                        <option value="450">NVIDIA RTX 4090 (450W)</option>
+                    </select>
+                </div>
+                <!--checkbox-->
+                <div class="calc-checkboxes">
+                    <label class="calc-checkbox">
+                        <input type="checkbox" id="rgb-checkbox">
+                        <span class="checkmark"></span>
+                        <i class="fa-solid fa-lightbulb"></i>RGB подсветка (+50W)
+                    </label>
+                    <label class="calc-checkbox" id="watercooling">
+                        <input type="checkbox" id="watercooling-checkbox">
+                        <span class="checkmark"></span>
+                        <i class="fa-solid fa-fan"></i>Водяное охлаждение (+100W)
+                    </label>
+                </div>
+                <!--button расчета-->
+                <button class="calc-button" id="calculate-btn">
+                    <i class="fa-solid fa-calculator"></i>Рассчитать мощность
+                </button>
+                <!--Result-->
+                <div class="calc-result" id="result">
+                    <div class="result-title">Рекомендуемая мощность БП</div>
+                    <div class="result-value">-</div>
+                </div>
+                <button class="copy-button" id="copy-config-btn">
+                    <i class="fa-solid fa-copy"></i>Копировать конфигурацию
+                </button>
+            </div>
+        </div>
+    </selection>
+    <!-- Фильтры для сборок -->
+     <div class="builds-filters">
+        <button class="filter-btn active" data-filter="all">Все сборки</button>
+        <button class="filter-btn" data-filter="budget">💰 До 100к</button>
+        <button class="filter-btn" data-filter="gaming">🎮 Игровые</button>
+        <button class="filter-btn" data-filter="pro">🚀 Премиум</button>
+     </div>
+    <!-- Кнопка сравнения -->
+    <div class="compare-bar">
+        <button class="compare-btn" id="compareBtn" disabled>
+            <i class="fa-solid fa-scale-balanced"></i>Сравнить выбранные (<span id="compareCount">0</span>/2)
+        </button>
+    </div>
+    <!--Готовые сборки-->
+    <selection class="builds" id="builds">
+        <div class="container">
+            <h2 class="section-title">🔥 Готовые сборки</h2>
+            <p class="selection-description">Выберите готовую конфигурацию и нажмите "Выбрать", чтобы заполнить калькулятор</p>
+            <div class="builds-grid">
+                <!-- Карточка 1: Бюджетная -->
+                 <div class="build-card budget" id="build-budget" data-cpu="65" data-gpu="115" data-rgb="false" data-water="false">
+                    <div class="build-card-header">
+                        <span class="build-badge budget">💰 Бюджетная</span>
+                        <h3 class="build-title">Для офиса и игр</h3>
+                    </div>
+                    <ul class="build-specs">
+                        <li><i class="fa-solid fa-microchip"></i>Intel Core i5-13400F</li>
+                        <li><i class="fa-solid fa-dice-d6"></i>NVIDIA RTX 3060</li>
+                        <li><i class="fa-solid fa-memory"></i>16GB DDR4 RAM</li>
+                        <li><i class="fa-solid fa-hard-drive"></i> 512GB SSD NVMe</li>
+                    </ul>
+                    <!-- Чекбокс для сравнения -->
+                     <div class="compare-checkbox">
+                        <label class="compare-label">
+                            <input type="checkbox" class="compare-input" data-id="build-budget">
+                            <span class="compare-custom"></span>
+                            Сравнить
+                        </label>
+                     </div>
+                    <div class="build-price">79 900 ₽</div>
+                    <!-- Блок с лайками -->
+                    <div class="build-stats">
+                        <button class="like-btn" data-id="build-budget">
+                            <i class="fa-regular fa-heart"></i>
+                            <span class="likes-count">0</span>
+                        </button>
+                        <span class="views-count">
+                            <i class="fa-regular fa-eye"></i> <span>0</span>
+                        </span>
+                    </div>
+                    <!--КНОПКА ВЫБРАТЬ СБОРКУ-->
+                    <button class="build-button" onclick="selectBuild('budget')">
+                        <i class="fa-solid fa-cart-shopping"></i> Выбрать сборку
+                    </button>
+                 </div>
+                 <!-- Карточка 2: Игровая -->
+                <div class="build-card gaming" id="build-gaming" data-cpu="125" data-gpu="220" data-rgb="true" data-water="false">
+                    <div class="build-card-header">
+                        <span class="build-badge gaming">🎮 Игровая</span>
+                        <h3 class="build-title">Для игр</h3>
+                    </div>
+                    <ul class="build-specs">
+                        <li><i class="fa-solid fa-microchip"></i> Intel Core i7-13700K</li>
+                        <li><i class="fa-solid fa-fa-dice-d6"></i> NVIDIA RTX 4070</li>
+                        <li><i class="fa-solid fa-memory"></i> 32GB DDR5 RAM</li>
+                        <li><i class="fa-solid fa-hard-drive"></i> 1TB SSD NVMe</li>
+                    </ul>
+                    <!-- Чекбокс для сравнения -->
+                     <div class="compare-checkbox">
+                        <label class="compare-label">
+                            <input type="checkbox" class="compare-input" data-id="build-gaming">
+                            <span class="compare-custom"></span>
+                            Сравнить
+                        </label>
+                     </div>                 
+                    <div class="build-price">149 900 ₽</div>
+                                        <!-- Блок с лайками -->
+                    <div class="build-stats">
+                        <button class="like-btn" data-id="build-gaming">
+                            <i class="fa-regular fa-heart"></i>
+                            <span class="likes-count">0</span>
+                        </button>
+                        <span class="views-count">
+                            <i class="fa-regular fa-eye"></i> <span>0</span>
+                        </span>
+                    </div>
+                    <!--КНОПКА ВЫБРАТЬ СБОРКУ-->
+                    <button class="build-button" onclick="selectBuild('gaming')">
+                        <i class="fa-solid fa-cart-shopping"></i> Выбрать сборку
+                    </button>
+                </div>
+                <!-- Карточка 3: Премиум -->
+                <div class="build-card pro" data-cpu="170" id="build-pro" data-gpu="450" data-rgb="true" data-water="true">
+                    <div class="build-card-header">
+                        <span class="build-badge pro">🚀 Премиум</span>
+                        <h3 class="build-title">Для 4K и работы</h3>
+                    </div>
+                    <ul class="build-specs">
+                        <li><i class="fa-solid fa-microchip"></i>AMD Ryzen 9 7950X</li>
+                        <li><i class="fa-solid fa-dice-d6"></i>NVIDIA RTX 4090</li>
+                        <li><i class="fa-solid fa-memory"></i>64GB DDR5 RAM</li>
+                        <li><i class="fa-solid fa-hard-drive"></i>2TB SSD NVMe</li>
+                    </ul>
+                    <!-- Чекбокс для сравнения -->
+                     <div class="compare-checkbox">
+                        <label class="compare-label">
+                            <input type="checkbox" class="compare-input" data-id="build-pro">
+                            <span class="compare-custom"></span>
+                            Сравнить
+                        </label>
+                     </div>                 
+                    <div class="build-price">289 900₽</div>
+                                        <!-- Блок с лайками -->
+                    <div class="build-stats">
+                        <button class="like-btn" data-id="build-pro">
+                            <i class="fa-regular fa-heart"></i>
+                            <span class="likes-count">0</span>
+                        </button>
+                        <span class="views-count">
+                            <i class="fa-regular fa-eye"></i> <span>0</span>
+                        </span>
+                    </div>
+                        <!--КНОПКА ВЫБРАТЬ СБОРКУ-->
+                    <button class="build-button" onclick="selectBuild('pro')">
+                        <i class="fa-solid fa-cart-shopping"> Выбрать сборку</i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </selection>
+    <!-- Блок для предупреждений -->
+     <div id="warning-message" class="warning-message"></div>
+
+    <!--Подвал-->
+    </selection>
+    <footer class="footer">
+        <div class="container">
+            <p class="test-text">Подвал</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+<!-- ======================================= -->
+<!--         МОДАЛЬНОЕ ОКНО                  -->
+<!-- ======================================= -->
+<div class="modal" id="buildModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title" id="modalTitle">Название сборки</h2>
+            <button class="modal-close" id="modalClose">&times;</button>
+        </div>
+        
+        <div class="modal-body">
+            <div class="modal-specs" id="modalSpecs">
+                <!-- Сюда будет подставляться список комплектующих -->
+            </div>
+            
+            <div class="modal-price" id="modalPrice">0 ₽</div>
+            
+            <div class="modal-stats">
+                <div class="modal-likes">
+                    <i class="fa-solid fa-heart"></i>
+                    <span id="modalLikes">0</span>
+                </div>
+                <div class="modal-views">
+                    <i class="fa-regular fa-eye"></i>
+                    <span id="modalViews">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal-footer">
+            <button class="modal-btn modal-btn-primary" id="modalSelectBtn">
+                <i class="fa-solid fa-cart-shopping"></i> Выбрать эту сборку
+            </button>
+            <button class="modal-btn modal-btn-secondary" id="modalCloseBtn">
+                Закрыть
+            </button>
+        </div>
+    </div>
+</div>
+<!-- ======================================= -->
+<!--      МОДАЛЬНОЕ ОКНО СРАВНЕНИЯ           -->
+<!-- ======================================= -->
+<div class="modal" id="compareModal">
+    <div class="modal-content compare-modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title">Сравнение сборок</h2>
+            <button class="modal-close" id="compareModalClose">&times;</button>
+        </div>
+        
+        <div class="modal-body compare-modal-body">
+            <div class="compare-grid" id="compareGrid">
+                <!-- Левая колонка (сборка 1) -->
+                <div class="compare-col" id="compareCol1">
+                    <h3 class="compare-col-title" id="compareTitle1">Сборка 1</h3>
+                    <div class="compare-specs" id="compareSpecs1"></div>
+                    <div class="compare-price" id="comparePrice1">0 ₽</div>
+                    <div class="compare-stats">
+                        <span class="compare-likes" id="compareLikes1">
+                            <i class="fa-solid fa-heart"></i> 0
+                        </span>
+                        <span class="compare-views" id="compareViews1">
+                            <i class="fa-regular fa-eye"></i> 0
+                        </span>
+                    </div>
+                    <button class="compare-select-btn" data-build-id="" id="compareSelectBtn1">
+                        <i class="fa-solid fa-cart-shopping"></i> Выбрать эту
+                    </button>
+                </div>
+                
+                <!-- Правая колонка (сборка 2) -->
+                <div class="compare-col" id="compareCol2">
+                    <h3 class="compare-col-title" id="compareTitle2">Сборка 2</h3>
+                    <div class="compare-specs" id="compareSpecs2"></div>
+                    <div class="compare-price" id="comparePrice2">0 ₽</div>
+                    <div class="compare-stats">
+                        <span class="compare-likes" id="compareLikes2">
+                            <i class="fa-solid fa-heart"></i> 0
+                        </span>
+                        <span class="compare-views" id="compareViews2">
+                            <i class="fa-regular fa-eye"></i> 0
+                        </span>
+                    </div>
+                    <button class="compare-select-btn" data-build-id="" id="compareSelectBtn2">
+                        <i class="fa-solid fa-cart-shopping"></i> Выбрать эту
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal-footer">
+            <button class="modal-btn modal-btn-secondary" id="compareModalCloseBtn">
+                Закрыть
+            </button>
+        </div>
+    </div>
+</div>
+<!-- Анимация загрузки -->
+<div class="loader" id="loader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">PC Builder</div>
+</div>
+<!-- ======================================= -->
+<!--              О ПРОЕКТЕ                   -->
+<!-- ======================================= -->
+<section class="about" id="about">
+    <div class="container">
+        <h2 class="section-title">ℹ️ О проекте</h2>
+        
+        <div class="about-grid">
+            <!-- Карточка с описанием проекта -->
+            <div class="about-card">
+                <div class="about-icon">
+                    <i class="fa-solid fa-computer"></i>
+                </div>
+                <h3 class="about-card-title">PC Builder</h3>
+                <p class="about-text">
+                    Это учебный проект — конфигуратор для сборки персонального компьютера. 
+                    Помогает подобрать комплектующие и рассчитать мощность блока питания.
+                </p>
+            </div>
+            
+            <!-- Карточка с технологиями -->
+            <div class="about-card">
+                <div class="about-icon">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h3 class="about-card-title">Технологии</h3>
+                <div class="tech-stack">
+                    <span class="tech-badge">HTML5</span>
+                    <span class="tech-badge">CSS3</span>
+                    <span class="tech-badge">JavaScript</span>
+                    <span class="tech-badge">Flexbox</span>
+                    <span class="tech-badge">Grid</span>
+                    <span class="tech-badge">LocalStorage</span>
+                </div>
+            </div>
+            
+            <!-- Карточка с автором -->
+            <div class="about-card">
+                <div class="about-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <h3 class="about-card-title">Об авторе</h3>
+                <p class="about-text">
+                    Студент, изучаю веб-разработку. Это мой проект для портфолио.
+                </p>
+                <div class="about-contacts">
+                    <a href="https://github.com/ARNJLD" class="contact-link" target="_blank">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://t.me/GRIFFITHAA" class="contact-link" target="_blank">
+                        <i class="fa-brands fa-telegram"></i>
+                    </a>
+                    <a href="mailto:jenyakalyagin@gmail.com" class="contact-link" target="_blank">
+                        <i class="fa-regular fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+
+</html>
